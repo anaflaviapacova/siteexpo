@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXPO PT - Evento Principal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis de cores */
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+        
+        /* Estilos Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        section {
+            margin: 40px 0;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        h3 {
+            color: var(--primary);
+            margin: 15px 0;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 100,0 100,100" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .event-name {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+        }
+        
+        .event-slogan {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .nav-menu {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            margin: 0 5px;
+        }
+        
+        .nav-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-menu i {
+            margin-right: 8px;
+        }
+        
+        /* Seção de Apresentação */
+        .presentation {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .presentation h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .presentation h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .presentation p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 25px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .highlight h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            min-width: 80px;
+        }
+        
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Seção de Subtemas */
+        .subthemes {
+            padding: 40px 0;
+        }
+        
+        .subthemes h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .subthemes h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 100,0 0,100" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .card-body h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .card-body p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Seção de Localização */
+        .location {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .location h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .location h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .map-container {
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .map-placeholder {
+            background: linear-gradient(45deg, #e0e0e0, #f5f5f5);
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* Rodapé */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-links i {
+            margin-right: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: background 0.3s, transform 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .credits {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .event-name {
+                font-size: 2rem;
+            }
+            
+            .event-slogan {
+                font-size: 1rem;
+            }
+            
+            .nav-menu a {
+                margin: 5px;
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+                padding: 10px;
+            }
+            
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+            
+            section {
+                padding: 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <h1 class="event-name">EXPO PT</h1>
+            <p class="event-slogan">Mostra de Projetos Técnicos do 1°EM</p>
+            <div class="nav-menu">
+                <a href="#about"><i class="fas fa-info-circle"></i> Sobre</a>
+                <a href="#themes"><i class="fas fa-paint-brush"></i> Temas</a>
+                <a href="#location"><i class="fas fa-map-marker-alt"></i> Localização</a>
+                <a href="#contact"><i class="fas fa-envelope"></i> Contato</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <!-- Seção de Apresentação -->
+        <section id="about" class="presentation">
+            <h2>Bem-vindo à EXPO PT!</h2>
+            <p>A EXPO PT é o evento anual onde os alunos do 1°EM técnico apresentam seus projetos inovadores desenvolvidos ao longo do ano. É uma celebração do conhecimento, criatividade e trabalho em equipe, showcasing o talento dos nossos estudantes e sua capacidade de transformar ideias em realidade.</p>
+            <p>Este ano, temos projetos incríveis que abrangem diversas áreas do conhecimento, desde tecnologia e sustentabilidade até arte e cultura. Cada grupo dedicou meses de pesquisa e desenvolvimento para trazer soluções criativas para desafios reais.</p>
+            
+            <div class="highlight">
+                <h3>Não perca o grande evento!</h3>
+                <p>25 a 27 de Outubro | 14h às 20h | Ginásio da Escola</p>
+                
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Dias</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Horas</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Minutos</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Segundos</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de Subtemas -->
+        <section id="themes" class="subthemes">
+            <h2>Projetos em Destaque</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Conheça os temas incríveis desenvolvidos por nossos alunos</p>
+            
+            <div class="cards-container">
+                <!-- Projeto 1 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Tecnologia e Inovação</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Descubra como a tecnologia está transformando nosso cotidiano através de soluções inovadoras.</p>
+                        <a href="#" class="btn">Ver Projetos</a>
+                    </div>
+                </div>
+                
+                <!-- Projeto 2 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Sustentabilidade</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Conheça iniciativas que promovem o desenvolvimento sustentável e a preservação ambiental.</p>
+                        <a href="#" class="btn">Ver Projetos</a>
+                    </div>
+                </div>
+                
+                <!-- Projeto 3 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Arte e Cultura</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Explore expressões artísticas e manifestações culturais que enriquecem nossa sociedade.</p>
+                        <a href="#" class="btn">Ver Projetos</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="btn btn-outline">Ver Todos os Projetos</a>
+            </div>
+        </section>
+        
+        <!-- Seção de Localização -->
+        <section id="location" class="location">
+            <h2>Localização do Evento</h2>
+            <p>O evento será realizado no ginásio da escola, com entrada gratuita para todos os visitantes.</p>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-right: 15px;"></i>
+                    <span>Mapa interativo da localização do evento</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <p><strong>Endereço:</strong> Rua das Exposições, 123 - Centro - Cidade/ESTADO</p>
+                <p><strong>Data:</strong> 25 a 27 de Outubro de 2023</p>
+                <p><strong>Horário:</strong> 14h às 20h</p>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Rodapé -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EXPO PT</h3>
+                    <p>Evento de exposição de projetos técnicos do 1°EM.</p>
+                    <p>Mostrando o talento e a criatividade dos nossos alunos.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about"><i class="fas fa-arrow-right"></i> Sobre o Evento</a></li>
+                        <li><a href="#themes"><i class="fas fa-arrow-right"></i> Projetos</a></li>
+                        <li><a href="#location"><i class="fas fa-arrow-right"></i> Localização</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Cronograma</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> contato@expopt.com</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> (11) 3456-7890</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Rua das Exposições, 123</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <div class="credits">
+                <p>Site desenvolvido pelos alunos do 1°EM técnico</p>
+                <p>EXPO PT © 2023 - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Contagem regressiva para o evento
+        function updateCountdown() {
+            const eventDate = new Date('2023-10-25T14:00:00');
+            const now = new Date();
+            const diff = eventDate - now;
+            
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Atualizar a contagem regressiva a cada segundo
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Smooth scrolling para âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
